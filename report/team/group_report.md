@@ -1,52 +1,44 @@
-# Báo cáo gửi đội mô hình — FivePerson · NHOM226789
+# Đánh giá mô hình 3D v2
 
-## Kết luận ngắn (2 câu)
+**FivePerson (NHOM226789) đề xuất tạm hoãn phát hành v2 (Hold).** Trong 245 hộp mà v1 phát hiện được nhưng v2 bỏ sót, 210 hộp thuộc class 5 (85,7%). Chưa đủ bằng chứng để quy mức giảm này cho nhãn.
 
-V2 bỏ sót thêm 245 hộp, trong đó 210 hộp thuộc class 5 (85,7%). Ưu tiên kiểm tra class 5 và các lần đổi ID sau gián đoạn trước khi quyết định phát hành.
+## So sánh trên cùng 6.816 hộp nhãn
 
-## Suy giảm recall và phân loại nguyên nhân
+Nhóm [đo lại trên 5 sequence](../../ket-qua/metrics_repro.md) với BEV IoU ≥ 0,3, ưu tiên cặp có IoU cao nhất và bỏ qua class khi ghép. Precision giảm từ 96,8% xuống 95,9%. Số lần gián đoạn rồi khớp lại (Frag) tăng từ 207 lên 225.
 
-Recall gộp giảm 3,59 điểm phần trăm, từ 83,38% (5683/6816) xuống 79,78% (5438/6816). Precision giảm từ 96,8% xuống 95,9% và Frag tăng từ 207 lên 225.
+| Cách tính recall | v1 | v2 | Mức giảm |
+| --- | ---: | ---: | ---: |
+| Gộp theo hộp | 5.683/6.816 = 83,38% | 5.438/6.816 = 79,78% | 3,59 điểm % |
+| Mỗi class góp 1/5 | 4,228192/5 = 84,56% | 3,810719/5 = 76,21% | 8,35 điểm % |
 
-| Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
+Class 5 chỉ chiếm 522/6.816 hộp. Để thấy rõ mức giảm ở class ít mẫu, nhóm cho mỗi class trọng số ngang nhau. Cả hai bản dùng trọng số mỗi hộp lần lượt là 1/4597, 1/222, 1/155, 1/1320 và 1/522 cho class 1 đến 5. Nhóm tính chênh lệch trước khi làm tròn.
+
+## Ba việc cần kiểm tra theo thứ tự ưu tiên
+
+| Ưu tiên và giả thuyết | Bằng chứng | Việc đề nghị |
 | --- | --- | --- |
-| MDL | | |
-| LBL | | |
-| SNS | | |
-| PRC | | |
+| 1. Mô hình bỏ sót class 5 | Số hộp khớp giảm từ 441/522 xuống 231/522. Bốn class còn lại chỉ mất 35/6.294 hộp. | So từng ca với v1. Kiểm tra bao nhiêu trong 210 hộp nằm ở dải 10 đến dưới 20 m, nơi recall giảm 8,37 điểm %. |
+| 2. Bộ theo dõi gán lại ID | IDSW tăng từ 49 lên 94. Trong 45 lần tăng thêm, 24 lần xảy ra giữa hai frame liền kề và 21 lần sau gián đoạn khớp. | Kiểm tra riêng cách nối track khi vật vẫn hiện diện và khi vật xuất hiện trở lại. |
+| 3. Tín hiệu LiDAR thưa hoặc dữ liệu bị đứt | Với dưới 8 điểm, hai bản chỉ khớp 73/888 và 71/888 hộp. Recall giảm gần như nhau ở gần và xa chỗ đứt (3,69 và 3,57 điểm %). | Đối chiếu thời điểm mất điểm của các vật lân cận với lúc v2 mất dấu. |
 
-Chờ kết quả phân loại 40 episode. Mẫu v2 ưu tiên một số loại lỗi nên chưa đủ chứng cứ để quy phần giảm recall cho từng nguyên nhân.
+## Phân loại 40 episode của v2
+
+| Nguyên nhân dự kiến | Cảm biến (SNS) | Mô hình (MDL) | Quy trình (PRC) | Nhãn (LBL) |
+| --- | ---: | ---: | ---: | ---: |
+| Số episode | 14/40 | 13/40 | 9/40 | 4/40 |
+| Tỷ lệ | 35% | 32,5% | 22,5% | 10% |
+
+Nhóm đối chiếu đủ [40 mã trong mẫu](../../ket-qua/sample40.json) với [40 mục có số đo](../../ket-qua/triage.json). Một số kết luận còn tạm thời. Chẳng hạn, chỉ 5/9 ca xếp PRC nằm sát khoảng đứt dữ liệu.
+
+Mẫu ưu tiên lỗi đổi ID, class, hướng và kích thước. Chỉ 12/40 episode là bỏ sót. Để xác định từng nguyên nhân góp bao nhiêu vào mức giảm recall, cần kiểm tra [245 hộp chỉ khớp v1](../../ket-qua/slices.md) theo cùng sequence, frame và ID nhãn.
 
 ## Căn cứ sửa nhãn
 
-Nhóm rà soát 300 frame của 5 sequence và chọn 2/30 thao tác. Cả hai dòng dữ liệu trong `fixes.csv` đều nằm ngoài mẫu 40 episode của T4. Mỗi dòng dùng `set_yaw` để xoay 180° ở một frame, giữ nguyên tâm và kích thước.
+Nhóm rà 300 frame và dùng 2/30 thao tác, đều ngoài mẫu. Sau khi bù chuyển động xe thu, nhóm kiểm lại từng đề xuất bằng quỹ đạo và điểm LiDAR. Cả 6/6 hộp có ít nhất 3 điểm BEV trong vùng kiểm tra. Nhóm xoay hướng nhãn 180°, giữ nguyên tâm và kích thước.
 
-- **Dòng 1.** Hướng nhãn nhảy trên 160° rồi quay lại ở frame kế tiếp. Sau sửa, hướng nhãn lệch dưới 4° so với hướng dịch chuyển của trung vị đám điểm LiDAR ở cả hai cặp frame liền kề.
-- **Dòng 2.** Cũng có hai lần nhảy trên 160°. Sau sửa, hướng nhãn lệch dưới 4° so với chuyển động đám điểm và dưới 15° so với chuyển động tâm hộp ở cả hai phía.
+- **Dòng 1, sequence 02.** Hướng nhảy trên 160° rồi quay lại. Sau sửa, góc lệch so với chuyển động của cụm điểm dưới 4° ở cả hai phía.
+- **Dòng 2, sequence 04.** Hướng cũng nhảy trên 160° hai lần. Sau sửa, độ lệch dưới 4° so với cụm điểm và dưới 15° so với chuyển động tâm hộp.
 
-Các phép đo đã bù chuyển động xe thu. Cả 6/6 hộp có ít nhất 3 điểm BEV trong vùng kiểm tra. Trong mẫu T4, hướng nhãn của ca nghi lật phù hợp với chuyển động ở 5/5 frame. Ba ca kích thước cũng được giữ nguyên vì thử dùng trung vị từng track làm mất 14 điểm BEV và không thu thêm điểm nào.
+Nhóm giữ nguyên 4 ca nghi lỗi nhãn trong mẫu. Hướng phù hợp với chuyển động ở 5/5 frame của ca nghi lật. Thử đổi kích thước ở 3 ca còn lại làm mất 14 điểm BEV và không thu thêm điểm nào.
 
-AI hỗ trợ phân tích số tổng hợp. Nhóm kiểm lại bằng phép đo cục bộ trên điểm LiDAR và quỹ đạo, không dùng dự đoán v2 để đặt góc. Chưa có điểm khôi phục từ coach.
-
-## Phát hiện
-
-| # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
-| --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-
-## Recall có trọng số theo class
-
-Dùng cùng trọng số nghịch đảo số hộp nhãn cho v1 và v2. Class 1–5 lần lượt có trọng số 1/4597, 1/222, 1/155, 1/1320 và 1/522. Mỗi class đóng góp 1/5 tổng trọng số, giúp thấy rõ mức suy giảm ở class ít mẫu.
-
-| Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
-| --- | --- | --- | --- |
-| v1 | 4,228192 | 5 | 84,56% |
-| v2 | 3,810719 | 5 | 76,21% |
-
-Recall có trọng số giảm 8,35 điểm phần trăm, so với 3,59 điểm khi tính theo số hộp. Class 5 giảm từ 441/522 xuống 231/522. IDSW tăng từ 49 lên 94 lần, trong đó số lần đổi ID sau gián đoạn tăng từ 22 lên 43.
-
-## Quyết định: Release / Hold / Rework — điều kiện: …
-
-Chi tiết trong `ket-qua/decision.md`.
+**Điều kiện xem xét lại.** Nhóm [đề xuất lấy v1 làm mốc](../../ket-qua/decision.md). Bản sửa cần khớp ít nhất 5.683/6.816 hộp, trong đó có ít nhất 441/522 hộp class 5, và đổi ID tối đa 49 lần.

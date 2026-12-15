@@ -122,42 +122,42 @@
   {
     "ep": "03-miss-L1183-17",
     "root_cause": "SNS",
-    "evidence": "miss 4 frame (f17–f20) trên track nhãn 1183 dài 4 frame; điểm LiDAR trong hộp trung vị 136.5, nhỏ nhất 50; cách xe 14.63 m; sát khoảng đứt dữ liệu; tốc độ 0.129 m/s; nhảy l×w nhãn 0 m²; nhảy hướng nhãn 62°; 24 episode khác cùng khoảng frame."
+    "evidence": "miss 4 frame (f17–f20) trên track nhãn 1183 dài 4 frame; điểm LiDAR trong hộp trung vị 136.5, nhỏ nhất 50; cách xe 14.63 m; sát khoảng đứt dữ liệu; tốc độ 0.129 m/s; nhảy l×w nhãn 0 m²; nhảy hướng nhãn 62°; 24 episode khác cùng khoảng frame. SNS chỉ là giả thuyết tạm. Trung vị 136,5 điểm, thấp nhất 50 điểm, nên chưa thấy rõ dấu hiệu mất tín hiệu. Vì lỗi nằm sát chỗ đứt, cần đối chiếu v1 và v2 ở cùng frame. Nhiều track cùng lệch ở cả hai bản sẽ củng cố PRC. Nếu chỉ v2 bỏ sót khi nhãn ổn định, nên xem lại MDL."
   },
   {
     "ep": "04-miss-L1235-17",
     "root_cause": "SNS",
-    "evidence": "miss 3 frame (f17–f19) trên track nhãn 1235 dài 5 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 46.7 m; không sát khoảng đứt; tốc độ 12.669 m/s; nhảy l×w nhãn 1.27 m²; nhảy hướng nhãn 4.4°; 19 episode khác cùng khoảng frame."
+    "evidence": "miss 3 frame (f17–f19) trên track nhãn 1235 dài 5 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 46.7 m; không sát khoảng đứt; tốc độ 12.669 m/s; nhảy l×w nhãn 1.27 m²; nhảy hướng nhãn 4.4°; 19 episode khác cùng khoảng frame. Ở khoảng cách 46,7 m, trung vị số điểm trong hộp bằng 0. Tạm nghi SNS vì tín hiệu quá thưa và đoạn này cách xa chỗ đứt dữ liệu. Kiểm tra các vật cùng hướng và cùng tầm xa trong 3 frame bị bỏ sót. Nếu chúng vẫn có điểm, cần xem lại vị trí nhãn (LBL) và vật che khuất."
   },
   {
     "ep": "01-miss-L1103-0",
     "root_cause": "SNS",
-    "evidence": "miss 6 frame (f0–f7) trên track nhãn 1103 dài 8 frame; điểm LiDAR trong hộp trung vị 58, nhỏ nhất 5; cách xe 25.89 m; không sát khoảng đứt; tốc độ 1.235 m/s; nhảy l×w nhãn 0.14 m²; nhảy hướng nhãn 19°; 28 episode khác cùng khoảng frame."
+    "evidence": "miss 6 frame (f0–f7) trên track nhãn 1103 dài 8 frame; điểm LiDAR trong hộp trung vị 58, nhỏ nhất 5; cách xe 25.89 m; không sát khoảng đứt; tốc độ 1.235 m/s; nhảy l×w nhãn 0.14 m²; nhảy hướng nhãn 19°; 28 episode khác cùng khoảng frame. Số điểm có lúc xuống 5 dù trung vị là 58. Mức thấp nhất khiến mình tạm nghi SNS. Cần đối chiếu từng frame bỏ sót với lúc số điểm giảm. Nếu v1 vẫn bắt được vật và v2 còn bỏ sót cả lúc điểm đã phục hồi, nên kiểm tra MDL."
   },
   {
     "ep": "03-fp-P20139-22",
     "root_cause": "PRC",
-    "evidence": "fp 3 frame (f22–f24) trên track dự đoán 20139 dài 4 frame; điểm LiDAR trong hộp trung vị 49, nhỏ nhất 5; cách xe 56.45 m; sát khoảng đứt dữ liệu; score 0.799; 87 episode khác cùng khoảng frame."
+    "evidence": "fp 3 frame (f22–f24) trên track dự đoán 20139 dài 4 frame; điểm LiDAR trong hộp trung vị 49, nhỏ nhất 5; cách xe 56.45 m; sát khoảng đứt dữ liệu; score 0.799; 87 episode khác cùng khoảng frame. Dự đoán xuất hiện sát chỗ đứt dữ liệu và có trung vị 49 điểm trong hộp. Tạm xếp PRC vì thời điểm này dễ lộ sai lệch đồng bộ. Cần so mốc thời gian và quỹ đạo ở hai phía chỗ đứt. Nếu các xe khác vẫn khớp và cụm điểm này đi liên tục qua nhiều frame, nên kiểm tra khả năng thiếu nhãn (LBL)."
   },
   {
     "ep": "02-miss-L1142-4",
     "root_cause": "SNS",
-    "evidence": "miss 3 frame (f4–f7) trên track nhãn 1142 dài 4 frame; điểm LiDAR trong hộp trung vị 38, nhỏ nhất 20; cách xe 32.24 m; không sát khoảng đứt; tốc độ 0.282 m/s; nhảy l×w nhãn 0.34 m²; nhảy hướng nhãn 8.7°; 23 episode khác cùng khoảng frame."
+    "evidence": "miss 3 frame (f4–f7) trên track nhãn 1142 dài 4 frame; điểm LiDAR trong hộp trung vị 38, nhỏ nhất 20; cách xe 32.24 m; không sát khoảng đứt; tốc độ 0.282 m/s; nhảy l×w nhãn 0.34 m²; nhảy hướng nhãn 8.7°; 23 episode khác cùng khoảng frame. Ngay lúc ít nhất, hộp vẫn có 20 điểm. Giữ SNS ở mức tạm vì chưa biết các điểm này có thực sự thuộc vật hay nằm ở nền. Cần xem cụm điểm trong hộp và so v1 với v2 trên cùng nhãn. Nếu cụm điểm ổn định và chỉ v2 mất dấu, MDL thuyết phục hơn."
   },
   {
     "ep": "03-miss-L1362-46",
     "root_cause": "SNS",
-    "evidence": "miss 6 frame (f46–f51) trên track nhãn 1362 dài 7 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 74.32 m; không sát khoảng đứt; tốc độ 6.004 m/s; nhảy l×w nhãn 0.62 m²; nhảy hướng nhãn 173.2°; 37 episode khác cùng khoảng frame."
+    "evidence": "miss 6 frame (f46–f51) trên track nhãn 1362 dài 7 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 74.32 m; không sát khoảng đứt; tốc độ 6.004 m/s; nhảy l×w nhãn 0.62 m²; nhảy hướng nhãn 173.2°; 37 episode khác cùng khoảng frame. Ở khoảng cách 74,32 m, trung vị số điểm trong hộp bằng 0. Tạm nghi SNS vì vật ở xa, nhưng hướng nhãn nhảy hơn 160° nên cũng cần xét LBL. Kiểm tra hướng chuyển động sau khi bù chuyển động xe thu. Nếu nhãn quay ngược rồi trở lại trong khi vật vẫn đi thẳng, cần xem lại nhãn. Nếu nhiều vật cùng hướng đều mất điểm, SNS có cơ sở hơn."
   },
   {
     "ep": "05-miss-L1223-10",
     "root_cause": "SNS",
-    "evidence": "miss 5 frame (f10–f14) trên track nhãn 1223 dài 5 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 23.41 m; không sát khoảng đứt; tốc độ 0.001 m/s; nhảy l×w nhãn 0 m²; nhảy hướng nhãn 0.7°; 23 episode khác cùng khoảng frame."
+    "evidence": "miss 5 frame (f10–f14) trên track nhãn 1223 dài 5 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 23.41 m; không sát khoảng đứt; tốc độ 0.001 m/s; nhảy l×w nhãn 0 m²; nhảy hướng nhãn 0.7°; 23 episode khác cùng khoảng frame. Trung vị 0 điểm khiến mình nghi vật bị che hoặc mất tín hiệu (SNS). Hộp nhãn lệch khỏi vật cũng có thể cho cùng kết quả. Cần lần theo tâm cụm điểm trước và sau đoạn mất dấu. Nếu cụm điểm đi liên tục bên ngoài hộp, nên kiểm tra nhãn (LBL)."
   },
   {
     "ep": "03-miss-L1267-22",
     "root_cause": "PRC",
-    "evidence": "miss 3 frame (f22–f24) trên track nhãn 1267 dài 4 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 48.97 m; sát khoảng đứt dữ liệu; tốc độ 7.948 m/s; nhảy l×w nhãn 0.95 m²; nhảy hướng nhãn 2.1°; 87 episode khác cùng khoảng frame."
+    "evidence": "miss 3 frame (f22–f24) trên track nhãn 1267 dài 4 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 48.97 m; sát khoảng đứt dữ liệu; tốc độ 7.948 m/s; nhảy l×w nhãn 0.95 m²; nhảy hướng nhãn 2.1°; 87 episode khác cùng khoảng frame. Khoảng bỏ sót trùng vùng đứt dữ liệu nên tạm xếp PRC. Trung vị 0 điểm cũng phù hợp với trường hợp vật bị che (SNS). Cần đếm số track mất khớp ngay lúc dữ liệu nối lại và so với các frame lân cận. Nếu chỉ vật này mất điểm, giả thuyết PRC yếu đi."
   },
   {
     "ep": "04-miss-L1226-21",
