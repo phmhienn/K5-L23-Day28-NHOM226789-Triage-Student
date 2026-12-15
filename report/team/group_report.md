@@ -19,7 +19,14 @@ Chờ kết quả phân loại 40 episode. Mẫu v2 ưu tiên một số loại 
 
 ## Căn cứ sửa nhãn
 
-Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã kiểm. Ghi phần chất lượng nhãn khôi phục khi coach trả kết quả.
+Nhóm rà soát 300 frame của 5 sequence và chọn 2/30 thao tác. Cả hai dòng dữ liệu trong `fixes.csv` đều nằm ngoài mẫu 40 episode của T4. Mỗi dòng dùng `set_yaw` để xoay 180° ở một frame, giữ nguyên tâm và kích thước.
+
+- **Dòng 1.** Hướng nhãn nhảy trên 160° rồi quay lại ở frame kế tiếp. Sau sửa, hướng nhãn lệch dưới 4° so với hướng dịch chuyển của trung vị đám điểm LiDAR ở cả hai cặp frame liền kề.
+- **Dòng 2.** Cũng có hai lần nhảy trên 160°. Sau sửa, hướng nhãn lệch dưới 4° so với chuyển động đám điểm và dưới 15° so với chuyển động tâm hộp ở cả hai phía.
+
+Các phép đo đã bù chuyển động xe thu. Cả 6/6 hộp có ít nhất 3 điểm BEV trong vùng kiểm tra. Trong mẫu T4, hướng nhãn của ca nghi lật phù hợp với chuyển động ở 5/5 frame. Ba ca kích thước cũng được giữ nguyên vì thử dùng trung vị từng track làm mất 14 điểm BEV và không thu thêm điểm nào.
+
+AI hỗ trợ phân tích số tổng hợp. Nhóm kiểm lại bằng phép đo cục bộ trên điểm LiDAR và quỹ đạo, không dùng dự đoán v2 để đặt góc. Chưa có điểm khôi phục từ coach.
 
 ## Phát hiện
 
