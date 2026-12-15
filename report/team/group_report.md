@@ -1,14 +1,12 @@
-# Báo cáo gửi đội mô hình — Nhóm <tên>
-
-Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
+# Báo cáo gửi đội mô hình — FivePerson · NHOM226789
 
 ## Kết luận ngắn (2 câu)
 
-…
+V2 bỏ sót thêm 245 hộp, trong đó 210 hộp thuộc class 5 (85,7%). Ưu tiên kiểm tra class 5 và các lần đổi ID sau gián đoạn trước khi quyết định phát hành.
 
 ## Suy giảm recall và phân loại nguyên nhân
 
-Recall gộp v1 = … (TP / số hộp nhãn), v2 = … (TP / số hộp nhãn). Chênh lệch = … điểm phần trăm.
+Recall gộp giảm 3,59 điểm phần trăm, từ 83,38% (5683/6816) xuống 79,78% (5438/6816). Precision giảm từ 96,8% xuống 95,9% và Frag tăng từ 207 lên 225.
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
@@ -17,7 +15,7 @@ Recall gộp v1 = … (TP / số hộp nhãn), v2 = … (TP / số hộp nhãn).
 | SNS | | |
 | PRC | | |
 
-Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách so cùng hộp và frame giữa hai bản, cách xử lý mẫu ưu tiên loại lỗi và giả định còn lại. Ghi “chưa đủ chứng cứ để quy phần chênh lệch” khi dữ liệu chỉ hỗ trợ mô tả mẫu v2.
+Chờ kết quả phân loại 40 episode. Mẫu v2 ưu tiên một số loại lỗi nên chưa đủ chứng cứ để quy phần giảm recall cho từng nguyên nhân.
 
 ## Căn cứ sửa nhãn
 
@@ -33,14 +31,14 @@ Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã
 
 ## Recall có trọng số theo class
 
-Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+Dùng cùng trọng số nghịch đảo số hộp nhãn cho v1 và v2. Class 1–5 lần lượt có trọng số 1/4597, 1/222, 1/155, 1/1320 và 1/522. Mỗi class đóng góp 1/5 tổng trọng số, giúp thấy rõ mức suy giảm ở class ít mẫu.
 
 | Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
 | --- | --- | --- | --- |
-| v1 | | | |
-| v2 | | | |
+| v1 | 4,228192 | 5 | 84,56% |
+| v2 | 3,810719 | 5 | 76,21% |
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng theo số lần đổi ID.
+Recall có trọng số giảm 8,35 điểm phần trăm, so với 3,59 điểm khi tính theo số hộp. Class 5 giảm từ 441/522 xuống 231/522. IDSW tăng từ 49 lên 94 lần, trong đó số lần đổi ID sau gián đoạn tăng từ 22 lên 43.
 
 ## Quyết định: Release / Hold / Rework — điều kiện: …
 
