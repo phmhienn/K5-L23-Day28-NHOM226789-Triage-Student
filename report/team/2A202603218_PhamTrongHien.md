@@ -18,4 +18,4 @@ Kết quả đối chiếu trên cùng tập nhãn cho thấy 5.438 hộp khớp
 
 AI hỗ trợ chạy evalkit cục bộ, tổng hợp và soạn báo cáo. Kiểm tra chéo bằng tổng TP/GT của 5 sequence, đối chiếu các lát class với kết quả gộp và chạy lại với `--consecutive-idsw`. Bộ kiểm thử đạt 9/9.
 
-T4 được phân công xử lý episode 01–08 và phản biện 09–13. Chưa có kết quả T4 trong hồ sơ để xác nhận hoàn thành.
+Ở T4, mình được phân công phân loại các mục 01–08 và phản biện các mục 09–13 theo [thứ tự mẫu](../../ket-qua/sample40.json). [Bảng phân loại chung](../../ket-qua/triage.json) đã có đủ 8 mục thuộc phần của mình, mỗi mục đều có bằng chứng bằng số.

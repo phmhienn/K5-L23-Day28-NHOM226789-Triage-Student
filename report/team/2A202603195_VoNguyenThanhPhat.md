@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day 28
 
-- MSSV 2A202503195
+- MSSV 2A202603195
 - Họ và tên Võ Nguyễn Thành Phát
 - Nhóm NHOM226789, P3 – Trưởng sửa nhãn
 
